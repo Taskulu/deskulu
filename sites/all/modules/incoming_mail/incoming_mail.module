@@ -95,6 +95,12 @@ function incoming_mail_create_ticket() {
       }
     }
 
+    // Attacker controls the inbound email HTML and this endpoint is
+    // unauthenticated. The body is later stored with the full_html text
+    // format, so sanitize it here to strip script and event-handler vectors
+    // while preserving safe formatting and inline images.
+    $body = filter_xss_admin($body);
+
     if (!empty($msg['from_name'])) {
       $from_name = $msg['from_name'];
     }
